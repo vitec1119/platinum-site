@@ -4,7 +4,7 @@
 window.SITE_CONFIG = {
   // 1) Заявки на пошту: ключ з https://web3forms.com (безкоштовно).
   //    Ключ публічний за задумом сервісу, його можна тримати тут.
-  web3formsKey: "",
+  web3formsKey: "0496945c-5eb0-4cf5-ba0b-6a40cc684d14",
 
   // 2) Адреса вашого Cloudflare Worker, наприклад
   //    "https://platinum-forms.ваш-логін.workers.dev"
