@@ -494,6 +494,7 @@ def render_body(body, prefix):
     body = body.replace("{{form:calc}}", calc_form())
     body = re.sub(r"\{\{posts(?::(\d+))?\}\}", lambda m: posts_grid(prefix, int(m.group(1)) if m.group(1) else None), body)
     body = body.replace("{{telegram}}", TELEGRAM).replace("{{viber}}", VIBER).replace("{{hours}}", HOURS)
+    body = re.sub(r"\{\{asset:([^}]+)\}\}", lambda m: prefix + m.group(1).strip(), body)
     body = re.sub(r"\{\{i:(\w+)\}\}", lambda m: ICONS[m.group(1)], body)
     body = body.replace("{{icon:tg}}", ICON_TG).replace("{{icon:vb}}", ICON_VB)
     body = body.replace("{{phone}}", PHONE).replace("{{phone_link}}", PHONE_LINK).replace("{{email}}", EMAIL)
