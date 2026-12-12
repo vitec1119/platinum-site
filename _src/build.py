@@ -402,7 +402,21 @@ def structured_data(meta, canonical, og_img):
     return '<script type="application/ld+json">' + json.dumps(data, ensure_ascii=False) + "</script>"
 
 
+def asset_ver():
+    """Номер версії стилів і скриптів: змінюється разом із файлами, щоб браузери не брали стару копію з кешу."""
+    import hashlib
+    h = hashlib.md5()
+    for f in ["assets/css/style.css", "assets/js/config.js", "assets/js/main.js", "assets/js/forms.js", "assets/js/reviews.js"]:
+        h.update(open(os.path.join(ROOT, f), "rb").read())
+    return h.hexdigest()[:8]
+
+
+V = None
+
+
 def page(meta, body, prefix):
+    global V
+    V = V or asset_ver()
     path = meta["path"]
     title = meta["title"]
     desc = meta.get("description", "")
@@ -440,7 +454,7 @@ def page(meta, body, prefix):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="{prefix}assets/css/style.css">
+<link rel="stylesheet" href="{prefix}assets/css/style.css?v={V}">
 {structured_data(meta, canonical, og_img)}
 {extra_head}
 </head>
@@ -451,10 +465,10 @@ def page(meta, body, prefix):
 </main>
 {footer(prefix)}
 {modal()}
-<script src="{prefix}assets/js/config.js"></script>
-<script src="{prefix}assets/js/main.js" defer></script>
-<script src="{prefix}assets/js/forms.js" defer></script>
-<script src="{prefix}assets/js/reviews.js" defer></script>
+<script src="{prefix}assets/js/config.js?v={V}"></script>
+<script src="{prefix}assets/js/main.js?v={V}" defer></script>
+<script src="{prefix}assets/js/forms.js?v={V}" defer></script>
+<script src="{prefix}assets/js/reviews.js?v={V}" defer></script>
 </body>
 </html>
 '''
