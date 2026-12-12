@@ -34,6 +34,14 @@ ADDRESS_STREET = "вул. Галицька 34б, офіс 402"
 INSTAGRAM = "https://www.instagram.com/_platinum_group"
 FACEBOOK = "https://www.facebook.com/share/16LzxYKhBp/"
 TIKTOK = ""  # вставте посилання на TikTok, якщо є — іконка з'явиться автоматично
+TELEGRAM = "https://t.me/+380982678561"
+VIBER = "viber://chat?number=%2B380982678561"
+HOURS = "Пн–Пт 9:00–18:00"
+LEGAL = "ТОВ «ПЛАТИНУМ Д. ГРУП», ЄДРПОУ 45410676"
+# Логотип і значок сайту лежать у assets/img (оригінальні кольори бренду)
+LOGO_FILE = "assets/img/logo.png"
+FAVICON_FILE = "assets/img/favicon.png"
+TOUCH_ICON_FILE = "assets/img/apple-touch-icon.png"
 
 LOGO = "1720d3_ead55cbf546f4a678245f264983ea3d7~mv2.png"
 LOGO_FOOTER = "1720d3_5910539cebe447a69bbe18cce5285b88~mv2.png"
@@ -41,6 +49,9 @@ FAVICON = "1720d3_de7e397cecdc4cbaacc306e2f5f1bfff~mv2.jpg"
 OG_IMAGE = "1720d3_7f7c3e5f649c4ba0b0b2f13b71546f3b~mv2.jpg"
 # Код підтвердження Google Search Console (перенесено зі старого сайту на Wix)
 GOOGLE_VERIFICATION = "itsN2GfAQeixX29yjSEuui7RHOpDVwnNfjvy1Thdy6c"
+
+# Пакети: назва -> ціна за м² у $ (використовує калькулятор)
+PACKAGES = [("Базовий", 350, "роботи без матеріалів"), ("Стандартний", 650, "роботи + матеріали"), ("Преміум", 880, "+ меблі та 3D-дизайн")]
 
 # Головне меню (повноекранне)
 MENU = [
@@ -105,7 +116,27 @@ def abs_img(wix_id):
 ICON_IG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2c3.2 0 3.6 0 4.8.1 3.2.1 4.8 1.7 4.9 4.9.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 3.2-1.7 4.8-4.9 4.9-1.3.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-3.3-.1-4.8-1.7-4.9-4.9C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8C2.4 3.9 3.9 2.4 7.2 2.3 8.4 2.2 8.8 2.2 12 2.2zM12 0C8.7 0 8.3 0 7.1.1 2.7.3.3 2.7.1 7.1 0 8.3 0 8.7 0 12s0 3.7.1 4.9c.2 4.4 2.6 6.8 7 7 1.2.1 1.6.1 4.9.1s3.7 0 4.9-.1c4.4-.2 6.8-2.6 7-7 .1-1.2.1-1.6.1-4.9s0-3.7-.1-4.9c-.2-4.4-2.6-6.8-7-7C15.7 0 15.3 0 12 0zm0 5.8a6.2 6.2 0 100 12.4 6.2 6.2 0 000-12.4zM12 16a4 4 0 110-8 4 4 0 010 8zm6.4-11.8a1.4 1.4 0 100 2.9 1.4 1.4 0 000-2.9z"/></svg>'
 ICON_FB = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 8H6v4h3v12h5V12h3.6l.4-4h-4V6.3c0-1 .2-1.3 1.1-1.3H18V0h-3.8C10.6 0 9 1.6 9 4.6V8z"/></svg>'
 ICON_TT = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.6 6.7a4.8 4.8 0 01-3.8-4.2V2h-3.4v13.7a2.9 2.9 0 01-5.2 1.7 2.9 2.9 0 013.2-4.5V9.4a6.3 6.3 0 00-5.4 10.7 6.3 6.3 0 0010.8-4.4V8.7a8.2 8.2 0 004.8 1.5V6.8a4.8 4.8 0 01-1-.1z"/></svg>'
+ICON_TG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M21 4L3 11l6 2 2 6 3-4 5 4z"/><path d="M9 13l12-9"/></svg>'
+ICON_VB = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c5 0 8 2.5 8 7.5S17 18 12 18c-1 0-2-.1-3-.4L5 20l.7-3.6C4.6 15 4 13 4 10.5 4 5.5 7 3 12 3z"/><path d="M9.5 8.5c.3 2 1.8 3.7 4 4.2"/></svg>'
+ICON_PHONE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-3 2a11 11 0 0 0 5 5l2-3 5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>'
+ICON_MENU = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>'
 ICON_CALC = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 12h2M14 12h2M8 16h2M14 16h2"/></svg>'
+
+
+_SV = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
+ICONS = {
+    "tool": _SV + '<path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/></svg>',
+    "wall": _SV + '<rect x="3" y="4" width="18" height="16" rx="1"/><path d="M3 9h18M3 14h18M9 4v5M15 9v5M9 14v6"/></svg>',
+    "bolt": _SV + '<path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg>',
+    "drop": _SV + '<path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/></svg>',
+    "brush": _SV + '<path d="M18 3l3 3-9 9-3-3z"/><path d="M9 12c-3 0-4 2-4 4s-1 3-2 3c2 2 8 2 9-3"/></svg>',
+    "plus": _SV + '<path d="M12 5v14M5 12h14"/></svg>',
+    "check": _SV + '<path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
+    "box": _SV + '<path d="M3 7l9-4 9 4v10l-9 4-9-4z"/><path d="M3 7l9 4 9-4M12 11v10"/></svg>',
+    "sofa": _SV + '<path d="M4 11V8a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v3"/><path d="M2 13a2 2 0 0 1 4 0v2h12v-2a2 2 0 0 1 4 0v5H2z"/><path d="M5 18v2M19 18v2"/></svg>',
+    "plug": _SV + '<path d="M9 2v6M15 2v6M6 8h12v3a6 6 0 0 1-12 0zM12 17v5"/></svg>',
+    "alert": _SV + '<path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18v.5"/></svg>',
+}
 
 
 def socials():
@@ -147,25 +178,30 @@ def consult_form(subject="Консультація", button="Надіслати"
 
 
 def calc_form():
+    """Калькулятор: одразу показує орієнтовну ціну, потім надсилає заявку разом із сумою."""
     rooms = "".join(f'<label class="chip"><input type="radio" name="rooms" value="{r}"><span>{r}</span></label>'
                     for r in ["Студія", "1", "2", "3", "4", "5"])
-    types = "".join(f'<label class="chip"><input type="radio" name="repair_type" value="{t}"><span>{t}</span></label>'
-                    for t in ["Базовий", "Стандартний", "Преміум"])
-    return f'''<form class="form" data-lead-form>
+    pk = "".join(f'<label class="chip chip--pkg"><input type="radio" name="repair_type" value="{n}" data-price="{p}"{" checked" if n == "Стандартний" else ""}><span>{n}<small>{p} $/м²</small></span></label>'
+                 for n, p, _ in PACKAGES)
+    return f'''<form class="form" data-lead-form data-calc>
   <input type="hidden" name="subject" value="Розрахунок ремонту (калькулятор)">
+  <input type="hidden" name="estimate" value="" data-calc-estimate>
   <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
-  <div class="field"><label for="c-addr">Адреса</label><input class="input" id="c-addr" name="address" autocomplete="street-address" placeholder="Уведіть адресу"></div>
+  <div class="field"><label for="c-area">Площа квартири, м² <span class="req">*</span></label>
+    <div class="calc-area"><input type="range" min="20" max="200" step="1" value="64" aria-label="Площа квартири, повзунок" data-calc-range>
+    <input class="input" id="c-area" name="area" type="number" min="10" max="2000" step="1" inputmode="numeric" value="64" required data-calc-area></div></div>
+  <fieldset class="field" style="border:0;padding:0;margin:0"><legend class="field__label">Пакет ремонту</legend><div class="chips">{pk}</div></fieldset>
+  <div class="calc-total" aria-live="polite"><div><small>Орієнтовна вартість</small><strong data-calc-total>≈ 41 600 $</strong></div><span data-calc-formula>64 м² × 650 $</span></div>
+  <fieldset class="field" style="border:0;padding:0;margin:0"><legend class="field__label">Кількість кімнат</legend><div class="chips">{rooms}</div></fieldset>
   <div class="form__row">
-    <div class="field"><label for="c-name">Ім'я <span class="req">*</span></label><input class="input" id="c-name" name="name" autocomplete="name" placeholder="Уведіть ім'я" required></div>
-    {phone_field("c-tel", True, "Уведіть номер телефону")}
+    <div class="field"><label for="c-name">Ім'я <span class="req">*</span></label><input class="input" id="c-name" name="name" autocomplete="name" placeholder="Ваше ім'я" required></div>
+    {phone_field("c-tel", True, "98 123 45 67")}
   </div>
-  <fieldset class="field" style="border:0;padding:0;margin:0" data-required-group="кількість кімнат"><legend class="field__label">Кількість кімнат <span class="req">*</span></legend><div class="chips">{rooms}</div></fieldset>
-  <fieldset class="field" style="border:0;padding:0;margin:0" data-required-group="тип ремонту"><legend class="field__label">Який ремонт бажаєте? <span class="req">*</span></legend><div class="chips">{types}</div></fieldset>
-  <div class="field"><label for="c-area">Площа квартири, м² <span class="req">*</span></label><input class="input" id="c-area" name="area" type="number" min="10" max="2000" step="0.1" inputmode="decimal" placeholder="Уведіть площу" required></div>
   <p class="form__status" role="status"></p>
-  <button class="btn btn--primary" type="submit">{ICON_CALC} Розрахувати ремонт</button>
+  <button class="btn btn--primary" type="submit">Отримати точний кошторис</button>
+  <p class="calc-note">Надішлемо в Telegram, Viber або на пошту перелік робіт і матеріалів. Ціна залежить від стану квартири й матеріалів; остаточна сума фіксується в договорі.</p>
 </form>
-<div class="form-success" hidden><h3>Дякуємо! Заявку отримано.</h3><p>Ми підготуємо розрахунок вартості ремонту і зв'яжемося з вами найближчим часом.</p></div>'''
+<div class="form-success" hidden><h3>Дякуємо! Заявку отримано.</h3><p>Передзвонимо за 15 хвилин у робочий час ({HOURS}) і підготуємо точний кошторис.</p></div>'''
 
 
 def posts_grid(prefix, limit=None):
@@ -206,14 +242,20 @@ def link(path, prefix):
     return prefix + p + (".html" if PREVIEW else "") + anchor
 
 
+HEADER_NAV = [("/#ceny", "Ціни"), ("/#etapy", "Як ми працюємо"), ("/portfolio", "Портфоліо"), ("/відгуки", "Відгуки"), ("/будівництво", "Будівництво")]
+
+
 def header(prefix, current):
+    hnav = "".join(f'<a href="{link(p, prefix)}">{t}</a>' for p, t in HEADER_NAV)
     return f'''<a class="visually-hidden" href="#main">Перейти до змісту</a>
 <header class="site-header">
   <div class="container site-header__inner">
-    <a class="logo" href="{link('/', prefix)}" aria-label="Platinum Group — на головну"><img src="{img_url(LOGO, prefix, 400)}" alt="Логотип Platinum Group" width="140" height="76"></a>
+    <a class="logo" href="{link('/', prefix)}" aria-label="Platinum Group — на головну"><img src="{prefix}{LOGO_FILE}" alt="Логотип Platinum Group" width="106" height="56"></a>
+    <nav class="header-nav" aria-label="Швидкі посилання">{hnav}</nav>
     <div class="header-actions">
       <a class="header-phone" href="tel:{PHONE_LINK}">{PHONE}</a>
-      <button class="menu-toggle" type="button" data-menu-open aria-controls="site-menu" aria-expanded="false">меню</button>
+      <a class="btn btn--primary header-cta" href="{link('/розразувати-вартість-ремонту', prefix)}">Розрахувати ціну</a>
+      <button class="menu-toggle" type="button" data-menu-open aria-controls="site-menu" aria-expanded="false">{ICON_MENU}<span>Меню</span></button>
     </div>
   </div>
 </header>
@@ -227,8 +269,10 @@ def header(prefix, current):
   </div>
   <nav class="menu-drawer__nav" aria-label="Головне меню">{nav_links(MENU, prefix, current)}</nav>
   <a class="btn btn--primary menu-drawer__cta" href="{link('/розразувати-вартість-ремонту', prefix)}">Розрахувати ціну</a>
+  <div class="menu-drawer__messengers"><a class="btn btn--outline" href="{TELEGRAM}" target="_blank" rel="noopener">{ICON_TG} Telegram</a><a class="btn btn--outline" href="{VIBER}">{ICON_VB} Viber</a></div>
   <div class="menu-drawer__contacts">
     <a class="menu-drawer__phone" href="tel:{PHONE_LINK}">{PHONE}</a>
+    <span class="menu-drawer__hours">{HOURS}</span>
     <a href="mailto:{EMAIL}">{EMAIL}</a>
     <span>{ADDRESS_CITY}, {ADDRESS_STREET}</span>
     {socials()}
@@ -239,20 +283,28 @@ def header(prefix, current):
 def footer(prefix):
     year = date.today().year
     L = lambda p: link(p, prefix)
-    return f'''<footer class="site-footer" id="kontakty">
+    return f'''<footer class="site-footer" id="kontakty" data-hide-float>
   <div class="container">
     <div class="site-footer__grid">
       <div>
-        <img class="site-footer__logo" src="{img_url(LOGO_FOOTER, prefix, 400)}" alt="Platinum Group" width="114" height="60" loading="lazy">
-        <p><a href="tel:{PHONE_LINK}" style="font-size:1.25rem;font-weight:700">{PHONE}</a></p>
+        <img class="site-footer__logo" src="{prefix}{LOGO_FILE}" alt="Platinum Group" width="121" height="64" loading="lazy">
+        <p>Ремонт квартир під ключ і будівництво будинків в Івано-Франківську.</p>
         {socials()}
       </div>
       <div>
         <h4>Ремонт</h4>
         <ul>
           <li><a href="{L('/')}">Ремонт під ключ</a></li>
+          <li><a href="{L('/розразувати-вартість-ремонту')}">Калькулятор вартості</a></li>
+          <li><a href="{L('/дизайн-проект')}">Дизайн-проєкт</a></li>
           <li><a href="{L('/копія-дизайн-проект-1')}">Роботи. Технагляд</a></li>
           <li><a href="{L('/копія-технічний-нагляд')}">Матеріали</a></li>
+          <li><a href="{L('/будівництво')}">Будівництво під ключ</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Компанія</h4>
+        <ul>
           <li><a href="{L('/portfolio')}">Портфоліо</a></li>
           <li><a href="{L('/відгуки')}">Відгуки</a></li>
           <li><a href="{L('/питання-відповідь')}">Питання-відповідь</a></li>
@@ -260,22 +312,26 @@ def footer(prefix):
         </ul>
       </div>
       <div>
-        <h4>Послуги</h4>
-        <ul>
-          <li><a href="{L('/будівництво')}">Будівництво під ключ</a></li>
-          <li><a href="{L('/дизайн-проект')}">Дизайн-проєкт</a></li>
-        </ul>
-      </div>
-      <div>
         <h4>Контакти</h4>
-        <p><span class="label">Для клієнтів</span><a href="mailto:{EMAIL}">{EMAIL}</a></p>
-        <p><span class="label">Для постачальників</span><a href="mailto:{EMAIL}">{EMAIL}</a></p>
-        <p><span class="label">Офіс</span>{ADDRESS_CITY}<br>{ADDRESS_STREET}</p>
+        <p><a href="tel:{PHONE_LINK}" style="font-size:1.25rem;font-weight:800">{PHONE}</a><br>{HOURS}</p>
+        <p>{ADDRESS_CITY}<br>{ADDRESS_STREET}</p>
+        <p><a href="mailto:{EMAIL}">{EMAIL}</a></p>
+        <div class="site-footer__msg"><a href="{TELEGRAM}" target="_blank" rel="noopener">Telegram</a><a href="{VIBER}">Viber</a></div>
       </div>
     </div>
-    <div class="site-footer__bottom">© Platinum Group {year}. Використання матеріалів сайту Platinum Development Group дозволяється лише за попередньою згодою правовласників. Усі права на матеріали належать їхнім авторам.</div>
+    <div class="site-footer__bottom">© Platinum Group {year}. Використання матеріалів сайту дозволяється лише за попередньою згодою правовласників.<div class="site-footer__legal">Юридична особа: {LEGAL}</div></div>
   </div>
-</footer>'''
+</footer>
+<div class="float-msg" data-float-msg>
+  <a class="is-vb" href="{VIBER}" aria-label="Написати у Viber" title="Viber">{ICON_VB}</a>
+  <a class="is-tg" href="{TELEGRAM}" target="_blank" rel="noopener" aria-label="Написати в Telegram" title="Telegram">{ICON_TG}</a>
+</div>
+<nav class="mobile-bar" aria-label="Швидкий зв'язок">
+  <a href="tel:{PHONE_LINK}">{ICON_PHONE}Дзвінок</a>
+  <a href="{TELEGRAM}" target="_blank" rel="noopener">{ICON_TG}Telegram</a>
+  <a href="{VIBER}">{ICON_VB}Viber</a>
+  <a class="is-main" href="{L('/розразувати-вартість-ремонту')}">Ціна<br>за 30 с</a>
+</nav>'''
 
 
 def modal():
@@ -306,9 +362,9 @@ def structured_data(meta, canonical, og_img):
         "@type": "HomeAndConstructionBusiness",
         "@id": SITE_URL + "/#business",
         "name": "Platinum Group",
-        "alternateName": ["Platinum Development Group", "Платинум Груп"],
+        "alternateName": ["Platinum Development Group", "Платинум Девелопмент Груп"],
         "url": SITE_URL + "/",
-        "logo": abs_img(LOGO),
+        "logo": SITE_URL + "/" + LOGO_FILE,
         "image": abs_img(OG_IMAGE),
         "telephone": PHONE_LINK,
         "email": EMAIL,
@@ -317,6 +373,8 @@ def structured_data(meta, canonical, og_img):
                     "addressLocality": "Івано-Франківськ", "addressCountry": "UA"},
         "areaServed": [{"@type": "City", "name": "Івано-Франківськ"}, {"@type": "Country", "name": "Україна"}],
         "sameAs": [u for u in [INSTAGRAM, FACEBOOK, TIKTOK] if u],
+        "openingHours": "Mo-Fr 09:00-18:00",
+        "legalName": "ТОВ «ПЛАТИНУМ Д. ГРУП»",
     }
     if path == "/":
         blocks.append(business)
@@ -337,7 +395,7 @@ def structured_data(meta, canonical, og_img):
                        "datePublished": meta.get("date", "2025-04-21"), "dateModified": meta.get("date", "2025-04-21"),
                        "inLanguage": "uk", "mainEntityOfPage": canonical,
                        "author": {"@type": "Organization", "name": SITE_NAME, "url": SITE_URL + "/"},
-                       "publisher": {"@type": "Organization", "name": SITE_NAME, "logo": {"@type": "ImageObject", "url": abs_img(LOGO)}}})
+                       "publisher": {"@type": "Organization", "name": SITE_NAME, "logo": {"@type": "ImageObject", "url": SITE_URL + "/" + LOGO_FILE}}})
     if not blocks:
         return ""
     data = {"@context": "https://schema.org", "@graph": blocks}
@@ -376,11 +434,12 @@ def page(meta, body, prefix):
 <meta property="og:image" content="{og_img}">
 <meta property="og:locale" content="uk_UA">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="{img_url(FAVICON, prefix, 192)}">
-<link rel="apple-touch-icon" href="{img_url(FAVICON, prefix, 192)}">
+<link rel="icon" type="image/png" href="{prefix}{FAVICON_FILE}">
+<link rel="apple-touch-icon" href="{prefix}{TOUCH_ICON_FILE}">
+<meta name="theme-color" content="#1D1C1A">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{prefix}assets/css/style.css">
 {structured_data(meta, canonical, og_img)}
 {extra_head}
@@ -420,6 +479,9 @@ def render_body(body, prefix):
     body = re.sub(r"\{\{form:consult(?:\|([^}|]*))?(?:\|([^}]*))?\}\}", lambda m: consult_form(m.group(1) or "Консультація", m.group(2) or "Надіслати"), body)
     body = body.replace("{{form:calc}}", calc_form())
     body = re.sub(r"\{\{posts(?::(\d+))?\}\}", lambda m: posts_grid(prefix, int(m.group(1)) if m.group(1) else None), body)
+    body = body.replace("{{telegram}}", TELEGRAM).replace("{{viber}}", VIBER).replace("{{hours}}", HOURS)
+    body = re.sub(r"\{\{i:(\w+)\}\}", lambda m: ICONS[m.group(1)], body)
+    body = body.replace("{{icon:tg}}", ICON_TG).replace("{{icon:vb}}", ICON_VB)
     body = body.replace("{{phone}}", PHONE).replace("{{phone_link}}", PHONE_LINK).replace("{{email}}", EMAIL)
     return body
 
