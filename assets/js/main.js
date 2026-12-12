@@ -111,6 +111,39 @@
     });
   }
 
+
+  /* --- Калькулятор: ціна одразу --- */
+  document.querySelectorAll("[data-calc]").forEach(function (f) {
+    var range = f.querySelector("[data-calc-range]"), area = f.querySelector("[data-calc-area]");
+    var out = f.querySelector("[data-calc-total]"), formula = f.querySelector("[data-calc-formula]");
+    var est = f.querySelector("[data-calc-estimate]");
+    var fmt = function (n) { return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, "\u00a0"); };
+    function update() {
+      var a = parseFloat(area.value) || 0;
+      var pk = f.querySelector('input[name="repair_type"]:checked');
+      var price = pk ? parseFloat(pk.getAttribute("data-price")) : 0;
+      var total = a * price;
+      out.textContent = total ? "≈ " + fmt(total) + " $" : "—";
+      formula.textContent = a ? fmt(a) + " м² × " + price + " $" : "вкажіть площу";
+      if (est) est.value = total ? "≈ " + fmt(total) + " $ (" + (pk ? pk.value : "") + ", " + fmt(a) + " м²)" : "";
+    }
+    if (range) range.addEventListener("input", function () { area.value = range.value; update(); });
+    area.addEventListener("input", function () { var v = parseFloat(area.value); if (v >= 20 && v <= 200 && range) range.value = v; update(); });
+    f.querySelectorAll('input[name="repair_type"]').forEach(function (r) { r.addEventListener("change", update); });
+    update();
+  });
+
+  /* --- Плаваючі кнопки ховаються біля форми й підвалу --- */
+  var fl = document.querySelector("[data-float-msg]");
+  if (fl && "IntersectionObserver" in window) {
+    var seen = new Set();
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { e.isIntersecting ? seen.add(e.target) : seen.delete(e.target); });
+      fl.classList.toggle("is-hidden", seen.size > 0);
+    });
+    document.querySelectorAll("[data-hide-float], form[data-lead-form]").forEach(function (el) { if (!el.closest(".modal")) io.observe(el); });
+  }
+
   /* --- Esc закриває все --- */
   document.addEventListener("keydown", function (e) {
     if (e.key !== "Escape") return;

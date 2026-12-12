@@ -37,7 +37,13 @@
     box.hidden = false;
   }
 
+  function fillTrust(d) {
+    document.querySelectorAll("[data-g-score]").forEach(function (e) { e.textContent = (d.rating || 5).toFixed(1).replace(".", ","); });
+    document.querySelectorAll("[data-g-count]").forEach(function (e) { e.textContent = d.count + " " + plural(d.count) + " в Google"; });
+  }
+
   function render(box, d) {
+    fillTrust(d);
     var limit = parseInt(box.getAttribute("data-limit") || "5", 10);
     var sum = box.querySelector(".g-reviews__summary");
     var big = el("div", "g-reviews__score");

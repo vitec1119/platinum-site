@@ -7,7 +7,7 @@
   // Підписи полів для листа / повідомлення в Telegram
   var LABELS = {
     subject: "Тема", name: "Ім'я", phone: "Телефон", comment: "Коментар",
-    address: "Адреса", rooms: "Кількість кімнат", repair_type: "Тип ремонту", area: "Площа, м²", page: "Сторінка"
+    address: "Адреса", rooms: "Кількість кімнат", repair_type: "Тип ремонту", area: "Площа, м²", estimate: "Орієнтовна вартість", page: "Сторінка"
   };
 
   function collect(form) {
