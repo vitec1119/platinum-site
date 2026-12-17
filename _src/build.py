@@ -57,10 +57,10 @@ PACKAGES = [("Базовий", 350, "роботи без матеріалів"),
 MENU = [
     ("/", "Ремонт під ключ"),
     ("/будівництво", "Будівництво під ключ"),
-    ("/розразувати-вартість-ремонту", "Розрахувати вартість"),
-    ("/дизайн-проект", "Дизайн-проєкт"),
-    ("/копія-дизайн-проект-1", "Роботи. Технагляд"),
-    ("/копія-технічний-нагляд", "Матеріали"),
+    ("/калькулятор-ремонту", "Розрахувати вартість"),
+    ("/дизайн-проєкт", "Дизайн-проєкт"),
+    ("/ремонтні-роботи", "Роботи. Технагляд"),
+    ("/матеріали-для-ремонту", "Матеріали"),
     ("/portfolio", "Ідеї інтер'єрів"),
     ("/відгуки", "Відгуки"),
     ("/питання-відповідь", "Питання-відповідь"),
@@ -69,13 +69,13 @@ MENU = [
 
 # Бокове меню на сторінках «Дизайн-проєкт», «Технагляд», «Матеріали»
 SIDEBAR = [
-    ("/дизайн-проект", "Проєкт"),
-    ("/копія-технічний-нагляд", "Матеріали"),
+    ("/дизайн-проєкт", "Проєкт"),
+    ("/матеріали-для-ремонту", "Матеріали"),
     ("/#dogovir", "Договір"),
     ("/portfolio", "Ідеї"),
-    ("/розразувати-вартість-ремонту", "Калькулятор"),
+    ("/калькулятор-ремонту", "Калькулятор"),
     ("/#kontakty", "Контакти"),
-    ("/копія-дизайн-проект-1", "Роботи. Технагляд"),
+    ("/ремонтні-роботи", "Роботи. Технагляд"),
 ]
 
 # Статті блогу (нові — додавайте нагору списку і створіть файл у _src/pages/post/)
@@ -242,6 +242,45 @@ def link(path, prefix):
     return prefix + p + (".html" if PREVIEW else "") + anchor
 
 
+# Старі адреси сторінок -> нові. Для кожної старої адреси скрипт створює сторінку-перенаправлення
+# (GitHub Pages не вміє справжній 301, тому миттєвий meta refresh + canonical — Google вважає це постійним переходом).
+REDIRECTS = {
+    "/копія-дизайн-проект-1": "/ремонтні-роботи",
+    "/копія-технічний-нагляд": "/матеріали-для-ремонту",
+    "/розразувати-вартість-ремонту": "/калькулятор-ремонту",
+    "/дизайн-проект": "/дизайн-проєкт",
+}
+
+
+def redirect_page(new_path):
+    url = SITE_URL + quote(new_path)
+    return f'''<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<title>Сторінка переїхала | {SITE_NAME}</title>
+<link rel="canonical" href="{url}">
+<meta http-equiv="refresh" content="0; url={url}">
+<script>location.replace({url!r} + location.hash);</script>
+</head>
+<body><p>Сторінка переїхала: <a href="{url}">{url}</a></p></body>
+</html>
+'''
+
+
+def lastmod(fn):
+    """Дата останньої зміни сторінки з історії git (щоб у sitemap не було однакових дат)."""
+    import subprocess
+    try:
+        out = subprocess.run(["git", "log", "-1", "--format=%cs", "--", fn], cwd=ROOT,
+                             capture_output=True, text=True).stdout.strip()
+        if out and subprocess.run(["git", "diff", "--quiet", "HEAD", "--", fn], cwd=ROOT).returncode == 0:
+            return out
+    except Exception:
+        pass
+    return date.today().isoformat()
+
+
 HEADER_NAV = [("/#ceny", "Ціни"), ("/#etapy", "Як ми працюємо"), ("/portfolio", "Ідеї"), ("/відгуки", "Відгуки"), ("/будівництво", "Будівництво")]
 
 
@@ -254,7 +293,7 @@ def header(prefix, current):
     <nav class="header-nav" aria-label="Швидкі посилання">{hnav}</nav>
     <div class="header-actions">
       <a class="header-phone" href="tel:{PHONE_LINK}">{PHONE}</a>
-      <a class="btn btn--primary header-cta" href="{link('/розразувати-вартість-ремонту', prefix)}">Розрахувати ціну</a>
+      <a class="btn btn--primary header-cta" href="{link('/калькулятор-ремонту', prefix)}">Розрахувати ціну</a>
       <button class="menu-toggle" type="button" data-menu-open aria-controls="site-menu" aria-expanded="false">{ICON_MENU}<span>Меню</span></button>
     </div>
   </div>
@@ -268,7 +307,7 @@ def header(prefix, current):
     </button>
   </div>
   <nav class="menu-drawer__nav" aria-label="Головне меню">{nav_links(MENU, prefix, current)}</nav>
-  <a class="btn btn--primary menu-drawer__cta" href="{link('/розразувати-вартість-ремонту', prefix)}">Розрахувати ціну</a>
+  <a class="btn btn--primary menu-drawer__cta" href="{link('/калькулятор-ремонту', prefix)}">Розрахувати ціну</a>
   <div class="menu-drawer__messengers"><a class="btn btn--outline" href="{TELEGRAM}" target="_blank" rel="noopener">{ICON_TG} Telegram</a><a class="btn btn--outline" href="{VIBER}">{ICON_VB} Viber</a></div>
   <div class="menu-drawer__contacts">
     <a class="menu-drawer__phone" href="tel:{PHONE_LINK}">{PHONE}</a>
@@ -295,10 +334,10 @@ def footer(prefix):
         <h4>Ремонт</h4>
         <ul>
           <li><a href="{L('/')}">Ремонт під ключ</a></li>
-          <li><a href="{L('/розразувати-вартість-ремонту')}">Калькулятор вартості</a></li>
-          <li><a href="{L('/дизайн-проект')}">Дизайн-проєкт</a></li>
-          <li><a href="{L('/копія-дизайн-проект-1')}">Роботи. Технагляд</a></li>
-          <li><a href="{L('/копія-технічний-нагляд')}">Матеріали</a></li>
+          <li><a href="{L('/калькулятор-ремонту')}">Калькулятор вартості</a></li>
+          <li><a href="{L('/дизайн-проєкт')}">Дизайн-проєкт</a></li>
+          <li><a href="{L('/ремонтні-роботи')}">Роботи. Технагляд</a></li>
+          <li><a href="{L('/матеріали-для-ремонту')}">Матеріали</a></li>
           <li><a href="{L('/будівництво')}">Будівництво під ключ</a></li>
         </ul>
       </div>
@@ -330,7 +369,7 @@ def footer(prefix):
   <a href="tel:{PHONE_LINK}">{ICON_PHONE}Дзвінок</a>
   <a href="{TELEGRAM}" target="_blank" rel="noopener">{ICON_TG}Telegram</a>
   <a href="{VIBER}">{ICON_VB}Viber</a>
-  <a class="is-main" href="{L('/розразувати-вартість-ремонту')}">Ціна<br>за 30 с</a>
+  <a class="is-main" href="{L('/калькулятор-ремонту')}">Ціна<br>за 30 с</a>
 </nav>'''
 
 
@@ -526,13 +565,15 @@ def main():
         os.makedirs(os.path.dirname(target), exist_ok=True)
         open(target, "w", encoding="utf-8").write(html_out)
         if meta.get("sitemap", "yes") != "no":
-            sitemap.append(SITE_URL + (quote(path) if path != "/" else "/"))
+            sitemap.append((SITE_URL + (quote(path) if path != "/" else "/"), lastmod(fn)))
         print("  ✓", out_file(path))
 
     if not PREVIEW:
-        today = date.today().isoformat()
+        for old, new in REDIRECTS.items():
+            open(os.path.join(OUT, out_file(old)), "w", encoding="utf-8").write(redirect_page(new))
+            print("  ↪", out_file(old), "→", new)
         sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
-        sm += [f"  <url><loc>{u}</loc><lastmod>{today}</lastmod></url>" for u in sitemap]
+        sm += [f"  <url><loc>{u}</loc><lastmod>{d}</lastmod></url>" for u, d in sitemap]
         sm.append("</urlset>")
         open(os.path.join(OUT, "sitemap.xml"), "w", encoding="utf-8").write("\n".join(sm) + "\n")
         # Список картинок для скрипта завантаження
