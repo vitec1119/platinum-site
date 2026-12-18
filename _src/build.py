@@ -36,7 +36,7 @@ FACEBOOK = "https://www.facebook.com/share/16LzxYKhBp/"
 TIKTOK = ""  # вставте посилання на TikTok, якщо є — іконка з'явиться автоматично
 TELEGRAM = "https://t.me/+380982678561"
 VIBER = "viber://chat?number=%2B380982678561"
-HOURS = "Пн–Пт 9:00–19:00"
+HOURS = "Пн–Пт 9:00–19:00, Сб 9:00–17:00"
 LEGAL = "ТОВ «ПЛАТИНУМ Д. ГРУП», ЄДРПОУ 45410676"
 # Логотип і значок сайту лежать у assets/img (оригінальні кольори бренду)
 LOGO_FILE = "assets/img/logo.png"
@@ -67,6 +67,7 @@ MENU = [
     ("/ремонтні-роботи", "Роботи. Технагляд"),
     ("/матеріали-для-ремонту", "Матеріали"),
     ("/portfolio", "Ідеї інтер'єрів"),
+    ("/про-компанію", "Про компанію"),
     ("/відгуки", "Відгуки"),
     ("/питання-відповідь", "Питання-відповідь"),
     ("/blog", "Блог"),
@@ -278,6 +279,9 @@ REDIRECTS = {
     "/копія-технічний-нагляд": "/матеріали-для-ремонту",
     "/розразувати-вартість-ремонту": "/калькулятор-ремонту",
     "/дизайн-проект": "/дизайн-проєкт",
+    # старі адреси Wix, які ще є в пошуку Google
+    "/portfolio-collections/my-portfolio": "/portfolio",
+    "/portfolio-collections/my-portfolio/project-title-4": "/portfolio",
 }
 
 
@@ -373,6 +377,7 @@ def footer(prefix):
       <div>
         <h4>Компанія</h4>
         <ul>
+          <li><a href="{L('/про-компанію')}">Про компанію</a></li>
           <li><a href="{L('/portfolio')}">Ідеї інтер'єрів</a></li>
           <li><a href="{L('/відгуки')}">Відгуки</a></li>
           <li><a href="{L('/питання-відповідь')}">Питання-відповідь</a></li>
@@ -448,10 +453,17 @@ def structured_data(meta, canonical, og_img):
                     "addressLocality": "Івано-Франківськ", "addressCountry": "UA"},
         "areaServed": [{"@type": "City", "name": "Івано-Франківськ"}, {"@type": "AdministrativeArea", "name": "Івано-Франківська область"}, {"@type": "City", "name": "Львів"}, {"@type": "AdministrativeArea", "name": "Закарпатська область"}],
         "sameAs": [u for u in [INSTAGRAM, FACEBOOK, TIKTOK] if u],
-        "openingHours": "Mo-Fr 09:00-19:00",
+        "openingHours": ["Mo-Fr 09:00-19:00", "Sa 09:00-17:00"],
+        "foundingDate": "2020",
+        "numberOfEmployees": {"@type": "QuantitativeValue", "value": 32},
+        "hasOfferCatalog": {"@type": "OfferCatalog", "name": "Послуги Platinum Group", "itemListElement": [
+            {"@type": "Offer", "itemOffered": {"@type": "Service", "name": n, "url": SITE_URL + "/" + quote(u.strip("/"))}}
+            for n, u in [("Ремонт квартир під ключ", "/"), ("Ремонт у новобудові", "/ремонт-у-новобудові"),
+                         ("Ремонт вторинного житла", "/ремонт-вторинного-житла"), ("Будівництво будинків під ключ", "/будівництво"),
+                         ("Дизайн-проєкт квартири", "/дизайн-проєкт")]]},
         "legalName": "ТОВ «ПЛАТИНУМ Д. ГРУП»",
     }
-    if path == "/":
+    if path in ("/", "/про-компанію"):
         blocks.append(business)
         blocks.append({"@type": "WebSite", "@id": SITE_URL + "/#website", "name": SITE_NAME,
                        "url": SITE_URL + "/", "inLanguage": "uk", "publisher": {"@id": SITE_URL + "/#business"}})
@@ -614,7 +626,9 @@ def main():
 
     if not PREVIEW:
         for old, new in REDIRECTS.items():
-            open(os.path.join(OUT, out_file(old)), "w", encoding="utf-8").write(redirect_page(new))
+            target = os.path.join(OUT, out_file(old))
+            os.makedirs(os.path.dirname(target), exist_ok=True)
+            open(target, "w", encoding="utf-8").write(redirect_page(new))
             print("  ↪", out_file(old), "→", new)
         sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
         sm += [f"  <url><loc>{u}</loc><lastmod>{d}</lastmod></url>" for u, d in sitemap]
