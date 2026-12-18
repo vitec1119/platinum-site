@@ -61,6 +61,21 @@
     setStatus(form, "", true);
   };
 
+  // Події для Google Analytics 4: заявки і кліки по контактах
+  function track(name, params) {
+    if (typeof window.gtag === "function") window.gtag("event", name, params || {});
+  }
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest("a[href]");
+    if (!a) return;
+    var h = a.getAttribute("href") || "";
+    var p = { link_url: h, page_title: document.title };
+    if (h.indexOf("tel:") === 0) track("phone_click", p);
+    else if (h.indexOf("viber:") === 0) track("viber_click", p);
+    else if (h.indexOf("t.me/") > -1 || h.indexOf("telegram") > -1) track("telegram_click", p);
+    else if (h.indexOf("mailto:") === 0) track("email_click", p);
+  });
+
   document.querySelectorAll("form[data-lead-form]").forEach(function (form) {
     form.addEventListener("submit", function (e) {
       e.preventDefault();
@@ -91,6 +106,7 @@
         var okCount = res.filter(function (r) { return r.status === "fulfilled" && r.value === "ok"; }).length;
         if (btn) { btn.disabled = false; btn.textContent = btnText; }
         if (okCount > 0) {
+          track("generate_lead", { form_name: data.subject || "сайт", page_title: document.title });
           form.reset();
           var done = form.parentNode.querySelector(".form-success");
           if (done) { form.hidden = true; done.hidden = false; }
