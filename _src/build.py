@@ -439,7 +439,7 @@ def structured_data(meta, canonical, og_img):
         "priceRange": "$$",
         "address": {"@type": "PostalAddress", "streetAddress": "вул. Галицька, 34б, офіс 402",
                     "addressLocality": "Івано-Франківськ", "addressCountry": "UA"},
-        "areaServed": [{"@type": "City", "name": "Івано-Франківськ"}, {"@type": "Country", "name": "Україна"}],
+        "areaServed": [{"@type": "City", "name": "Івано-Франківськ"}, {"@type": "AdministrativeArea", "name": "Івано-Франківська область"}, {"@type": "City", "name": "Львів"}, {"@type": "AdministrativeArea", "name": "Закарпатська область"}],
         "sameAs": [u for u in [INSTAGRAM, FACEBOOK, TIKTOK] if u],
         "openingHours": "Mo-Fr 09:00-19:00",
         "legalName": "ТОВ «ПЛАТИНУМ Д. ГРУП»",
