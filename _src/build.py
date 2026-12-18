@@ -60,6 +60,7 @@ MENU = [
     ("/", "Ремонт під ключ"),
     ("/ціни-на-ремонт-квартир", "Ціни на ремонт"),
     ("/ремонт-у-новобудові", "Ремонт у новобудові"),
+    ("/ремонт-вторинного-житла", "Ремонт вторинного житла"),
     ("/будівництво", "Будівництво під ключ"),
     ("/калькулятор-ремонту", "Розрахувати вартість"),
     ("/дизайн-проєкт", "Дизайн-проєкт"),
@@ -98,15 +99,39 @@ POSTS = [
 USED_IMAGES = set()
 
 
+IMG_MAX = 1920
+IMG_BUCKETS = (400, 800, 1200)  # зменшені копії: <назва>-w<N>.webp
+
+
+def bucket_for(width):
+    """Найменша зменшена копія, якої досить для такої ширини (None — потрібен повний розмір)."""
+    for b in IMG_BUCKETS:
+        if width <= b:
+            return b
+    return None
+
+
 def img_file(wix_id):
     return wix_id.replace("~", "-")
 
 
-def img_url(wix_id, prefix, width=1920):
+def img_web_file(wix_id, width=IMG_MAX):
+    """Файл для сторінки: стиснута WebP-копія, якщо _tools/optimize-images.py її зробив."""
+    base = img_file(wix_id)
+    stem = base.rsplit(".", 1)[0]
+    b = bucket_for(width)
+    if b and os.path.exists(os.path.join(ROOT, "images", f"{stem}-w{b}.webp")):
+        return f"{stem}-w{b}.webp"
+    if os.path.exists(os.path.join(ROOT, "images", stem + ".webp")):
+        return stem + ".webp"
+    return base
+
+
+def img_url(wix_id, prefix, width=IMG_MAX):
     USED_IMAGES.add(wix_id)
     if PREVIEW:
         return f"https://static.wixstatic.com/media/{wix_id}/v1/fit/w_{width},h_{width},q_85/{wix_id}"
-    return f"{prefix}images/{img_file(wix_id)}"
+    return f"{prefix}images/{img_web_file(wix_id, width)}"
 
 
 def abs_img(wix_id):
