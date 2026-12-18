@@ -36,7 +36,7 @@ FACEBOOK = "https://www.facebook.com/share/16LzxYKhBp/"
 TIKTOK = ""  # вставте посилання на TikTok, якщо є — іконка з'явиться автоматично
 TELEGRAM = "https://t.me/+380982678561"
 VIBER = "viber://chat?number=%2B380982678561"
-HOURS = "Пн–Пт 9:00–18:00"
+HOURS = "Пн–Пт 9:00–19:00"
 LEGAL = "ТОВ «ПЛАТИНУМ Д. ГРУП», ЄДРПОУ 45410676"
 # Логотип і значок сайту лежать у assets/img (оригінальні кольори бренду)
 LOGO_FILE = "assets/img/logo.png"
@@ -416,7 +416,7 @@ def structured_data(meta, canonical, og_img):
                     "addressLocality": "Івано-Франківськ", "addressCountry": "UA"},
         "areaServed": [{"@type": "City", "name": "Івано-Франківськ"}, {"@type": "Country", "name": "Україна"}],
         "sameAs": [u for u in [INSTAGRAM, FACEBOOK, TIKTOK] if u],
-        "openingHours": "Mo-Fr 09:00-18:00",
+        "openingHours": "Mo-Fr 09:00-19:00",
         "legalName": "ТОВ «ПЛАТИНУМ Д. ГРУП»",
     }
     if path == "/":
