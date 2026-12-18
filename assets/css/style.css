@@ -680,3 +680,7 @@ body.menu-open .menu-drawer { transform: none; visibility: visible; }
 .ideas-note { font-size: 13px; color: var(--c-muted); margin-top: 8px; }
 @media (max-width: 900px) { .ideas { columns: 2; } }
 @media (max-width: 600px) { .ideas { columns: 1; } }
+.own-reviews { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px; }
+.own-review__meta { margin: 0; font-size: 14px; color: var(--c-text-soft); }
+.own-review__meta a { color: var(--c-primary); }
+.own-reviews .g-review__text { -webkit-line-clamp: unset; display: block; color: var(--c-text); }
