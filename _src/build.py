@@ -49,6 +49,8 @@ FAVICON = "1720d3_de7e397cecdc4cbaacc306e2f5f1bfff~mv2.jpg"
 OG_IMAGE = "1720d3_7f7c3e5f649c4ba0b0b2f13b71546f3b~mv2.jpg"
 # Код підтвердження Google Search Console (перенесено зі старого сайту на Wix)
 GOOGLE_VERIFICATION = "itsN2GfAQeixX29yjSEuui7RHOpDVwnNfjvy1Thdy6c"
+# Google Analytics 4 (ресурс «Platinum Group — сайт platinum-group.com.ua», створено 18.12.2026)
+GA4_ID = "G-L65Y2ZFQ8P"
 
 # Пакети: назва -> ціна за м² у $ (використовує калькулятор)
 PACKAGES = [("Базовий", 350, "роботи без матеріалів"), ("Стандартний", 650, "роботи + матеріали"), ("Преміум", 880, "+ меблі та 3D-дизайн")]
@@ -455,6 +457,13 @@ def asset_ver():
 V = None
 
 
+def ga4_tag():
+    if not GA4_ID:
+        return ""
+    return (f'<script async src="https://www.googletagmanager.com/gtag/js?id={GA4_ID}"></script>\n'
+            f"<script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}gtag('js',new Date());gtag('config','{GA4_ID}');</script>")
+
+
 def page(meta, body, prefix):
     global V
     V = V or asset_ver()
@@ -476,6 +485,7 @@ def page(meta, body, prefix):
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+{ga4_tag()}
 <title>{html.escape(title)}</title>
 <meta name="description" content="{html.escape(desc)}">
 <link rel="canonical" href="{canonical}">
